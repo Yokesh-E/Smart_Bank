@@ -1,0 +1,24 @@
+{% extends 'bank/base.html' %}
+{% block content %}
+<h2>All Mini Banks (Admin)</h2>
+<table class="table">
+  <thead><tr><th>ID</th><th>Account</th><th>Name</th><th>Number</th><th>Locked</th><th>Released</th><th>Action</th></tr></thead>
+  <tbody>
+    {% for m in minis %}
+      <tr>
+        <td>{{ m.id }}</td>
+        <td>{{ m.account.owner_name }}</td>
+        <td>{{ m.name }}</td>
+        <td>{{ m.mini_number }}</td>
+        <td>{{ m.locked_amount }}</td>
+        <td>{% if m.is_released %}Yes{% else %}No{% endif %}</td>
+        <td>
+          {% if not m.is_released %}
+            <a class="btn btn-sm btn-success" href="{% url 'bank:release_minibank' m.id %}">Release</a>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

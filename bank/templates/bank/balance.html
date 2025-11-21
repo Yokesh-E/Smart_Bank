@@ -1,0 +1,11 @@
+{% extends "bank/base.html" %}
+
+{% block content %}
+<h2>Your Balance</h2>
+
+<div class="card p-4 shadow-sm mt-3">
+    <h4>Total Balance: ₹{{ total_balance }}</h4>
+    <h4>Total Savings: ₹{{ total_savings }}</h4>
+    <h3 class="text-primary mt-3">Spendable Balance: ₹{{ spendable_balance }}</h3>
+</div>
+{% endblock %}

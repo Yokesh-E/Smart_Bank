@@ -1,0 +1,27 @@
+{% extends 'bank/base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center">
+  <h1>Accounts</h1>
+  <div>
+    <a class="btn btn-secondary me-2" href="{% url 'bank:public_deposit' %}">Public Mini Deposit</a>
+    {% if user.is_authenticated %}<a class="btn btn-success" href="{% url 'bank:create_account' %}">Create Account</a>{% endif %}
+  </div>
+</div>
+
+<table class="table mt-3">
+  <thead><tr><th>ID</th><th>Owner</th><th>Main Balance</th><th>Spendable</th><th>Action</th></tr></thead>
+  <tbody>
+    {% for acc in accounts %}
+      <tr>
+        <td>{{ acc.id }}</td>
+        <td>{{ acc.owner_name }}</td>
+        <td>{{ acc.main_balance }}</td>
+        <td>{{ acc.spendable_balance|floatformat:2 }}</td>
+        <td><a class="btn btn-primary btn-sm" href="{% url 'bank:account_detail' acc.id %}">Open</a></td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="5">No accounts yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

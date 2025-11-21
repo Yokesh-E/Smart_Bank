@@ -1,0 +1,46 @@
+{% extends "bank/base.html" %}
+
+{% block content %}
+<h2>Add Expense</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label class="form-label">Description</label>
+        <input type="text" name="description" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Amount</label>
+        <input type="number" name="amount" class="form-control" required>
+    </div>
+
+    <button class="btn btn-danger">Add Expense</button>
+</form>
+
+<hr>
+
+<h3 class="mt-4">Expense History</h3>
+
+<table class="table table-striped mt-3">
+    <thead>
+        <tr>
+            <th>Description</th>
+            <th>Amount</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for e in expenses %}
+        <tr>
+            <td>{{ e.description }}</td>
+            <td>{{ e.amount }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="2">No expenses recorded.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

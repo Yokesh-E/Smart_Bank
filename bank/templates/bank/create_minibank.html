@@ -1,0 +1,9 @@
+{% extends 'bank/base.html' %}
+{% block content %}
+<h2>Create Mini Bank for {{ account.owner_name }}</h2>
+<form method="post" class="w-50">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn btn-success">Create Mini Bank</button>
+</form>
+{% endblock %}

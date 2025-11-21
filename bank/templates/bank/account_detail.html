@@ -1,0 +1,48 @@
+{% extends 'bank/base.html' %}
+{% block content %}
+<h2>Account: {{ account.owner_name }}</h2>
+<div class="row">
+  <div class="col-md-6">
+    <ul class="list-group">
+      <li class="list-group-item">Main Balance: ₹{{ account.main_balance }}</li>
+      <li class="list-group-item">Total Mini Locked: ₹{{ account.total_mini_locked|floatformat:2 }}</li>
+      <li class="list-group-item">Total Expenses: ₹{{ account.total_expenses|floatformat:2 }}</li>
+      <li class="list-group-item">Spendable: <strong>₹{{ spendable|floatformat:2 }}</strong></li>
+    </ul>
+
+    <div class="mt-3">
+      <a class="btn btn-success" href="{% url 'bank:deposit' account.id %}">Deposit to Main</a>
+      <a class="btn btn-info" href="{% url 'bank:create_minibank' account.id %}">Create Mini Bank</a>
+      <a class="btn btn-warning" href="{% url 'bank:add_expense' account.id %}">Add Expense</a>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <h5>Mini Banks</h5>
+    <ul class="list-group mb-3">
+      {% for m in mini_banks %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <strong>{{ m.name }}</strong> ({{ m.mini_number }})<br>
+            Locked: ₹{{ m.locked_amount }} {% if m.is_released %}<span class="badge bg-success">Released</span>{% endif %}
+          </div>
+          <div>
+            <a class="btn btn-sm btn-primary" href="{% url 'bank:deposit_minibank' m.id %}">Deposit</a>
+          </div>
+        </li>
+      {% empty %}
+        <li class="list-group-item">No mini banks.</li>
+      {% endfor %}
+    </ul>
+
+    <h5>Expenses</h5>
+    <ul class="list-group">
+      {% for e in expenses %}
+        <li class="list-group-item">{{ e.description }} — ₹{{ e.amount }}</li>
+      {% empty %}
+        <li class="list-group-item">No expenses.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endblock %}
